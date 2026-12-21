@@ -299,7 +299,7 @@ section{padding:54px 0;border-bottom:1px solid var(--rule)}
 #certs :focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 .cert-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
 .cert-filters button{border:1px solid var(--rule2);border-radius:24px;padding:7px 12px}
-.cert-filters small,.cert-total{font:12px var(--mono);font-variant-numeric:tabular-nums}
+.cert-filters small,.cert-total{font:600 14px var(--mono);font-variant-numeric:tabular-nums}
 .cert-filters small{opacity:.9}
 .cert-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
 .crow{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:15px;min-width:0;padding:16px 0;border-bottom:1px solid var(--rule)}
@@ -332,12 +332,18 @@ section{padding:54px 0;border-bottom:1px solid var(--rule)}
 .cert-provider summary::after{content:'+';font:22px var(--mono);color:var(--green)}
 .cert-provider[open] summary::after{content:'−'}
 .cert-provider summary:hover,.cert-provider[open] summary{color:var(--green);background:var(--green-bg)}
-.cert-total{margin-left:auto;color:var(--ink2)}
+.cert-total{margin-left:auto;font-size:17px;color:var(--green);white-space:nowrap}
+.cert-total small{font:500 13px var(--sans);color:var(--ink2)}
 .cert-provider .cert-issuer{display:none}
 .cert-provider .crow{border:0}
 .cert-provider .cert-micro{margin-top:12px;border-top:1px solid var(--rule);padding-top:16px}
 .cert-provider .cert-micro h4{font-size:19px}
-.cert-provider summary .cert-issuer-logo:empty::after{content:'N';font:700 23px var(--sans);color:var(--ink)}
+.cert-toggle-all{display:flex;align-items:center;gap:6px;margin:-10px 0 9px auto;padding:6px 10px;min-height:34px;color:var(--green);font:600 13px var(--sans);border:1px solid var(--rule2);border-radius:7px;background:var(--card)}
+.cert-toggle-all:hover{background:var(--green-bg);border-color:var(--green)}
+.cert-toggle-all svg{width:16px;height:16px}
+#cert-summary{font-size:15px}
+#cert-summary strong{font:600 18px var(--mono);color:var(--green);letter-spacing:-.03em}
+@media(max-width:490px){.cert-toggle-all{margin:-4px 0 10px auto;min-height:38px}.cert-provider summary{padding-inline:6px}}
 @media(min-width:850px){
   .cert-section:first-child .crow{grid-template-columns:110px 1fr}
   .cert-section:first-child .cert-badge{width:110px;height:110px}
@@ -1404,6 +1410,8 @@ const LOGOS={
 const t=k=>CONFIG.ui[LANG][k]||'';
 LOGOS.multi=LOGOS.oth;
 const CERT_LOGOS={aws:LOGOS.aws,gcp:LOGOS.gcp,ms:LOGOS.ms,
+  // Nebius symbol from https://nebius.com/logo.svg
+  nebius:'<svg class="nebius-mark" aria-hidden="true" focusable="false" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="30" rx="7.5" fill="#E0FF4F"/><path transform="translate(-5.14 -3.05)" fill="#052B42" d="M16.1411 9.55438C17.7334 9.55438 18.8563 10.4347 19.5442 12.0049L23.7455 21.7049C24.8103 24.1575 26.8178 23.8787 26.8178 23.8787C26.8178 25.2604 25.7328 26.5519 24.1385 26.5519C22.5443 26.5519 21.4233 25.6696 20.7355 24.0994L16.5322 14.4014C15.4714 11.9508 13.4619 12.2276 13.4619 12.2276V26.3073H10.125V16.2644C10.125 12.4403 13.4436 12.2284 13.4619 12.2276C13.4619 10.8459 14.5489 9.55438 16.1411 9.55438ZM30.1568 19.8419C30.1568 23.676 26.8217 23.8785 26.8178 23.8787V9.79898H30.1568V19.8419Z"/></svg>',
   anthropic:'<svg class="anthropic-mark" aria-hidden="true" focusable="false" viewBox="0 0 538 379" xmlns="http://www.w3.org/2000/svg"><path fill="#181818" fill-rule="evenodd" d="M0 379 150 0H237L386 379H302L272 300H115L84 379ZM142 229H245L193 96Z M306 0H388L538 379H455Z"/></svg>',hc:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>HashiCorp</title><path d="M10.114 4.094 4.215 7.5v13.09L.666 18.542V5.45L10.114 0v4.094zm3.772 13.37 3.549-2.049V2.05L13.885 0v10.426h-3.77v-3.89L6.562 8.585v13.357l3.551 2.054V13.599h3.772v3.865zM19.783 3.41V16.5l-5.897 3.405V24l9.448-5.45V5.458l-3.551-2.05z"/></svg>'};
 
 /* Drapeaux en SVG inline : rendu identique partout, là où les emojis
@@ -2092,10 +2100,8 @@ function renderCerts(){
   },'certs-root');
   const count=CONFIG.certs.filter(c=>c.group!=='micro').length;
   const badges=CONFIG.certs.length-count;
-  $('#cert-summary').textContent=pick({
-    fr:count+' certifications et '+badges+' badges AWS',
-    en:count+' certifications and '+badges+' AWS badges'
-  });
+  $('#cert-summary').innerHTML='<strong>'+count+'</strong> certifications '+pick({fr:'et',en:'and'})+
+    ' <strong>'+badges+'</strong> '+pick({fr:'badges AWS',en:'AWS badges'});
   renderCertResults();
 }
 function renderCertResults(){
@@ -2135,29 +2141,58 @@ function renderCertResults(){
   const certifications=CONFIG.certs.filter(c=>c.group!=='micro');
   const badges=CONFIG.certs.filter(c=>c.group==='micro');
   if(certView==='providers'){
+    const sections=[];
+    const toggleAll=document.createElement('button');
+    toggleAll.type='button';
+    toggleAll.className='cert-toggle-all';
+    const allOpen=()=>sections.every(section=>section.open);
+    const updateToggle=()=>{
+      const collapse=allOpen();
+      const label=collapse?pick({fr:'Tout replier',en:'Collapse all'}):pick({fr:'Tout déplier',en:'Expand all'});
+      if(toggleAll.textContent===label)return;
+      const path=collapse?'M6 3l6 6 6-6 M6 21l6-6 6 6':'M6 9l6-6 6 6 M6 15l6 6 6-6';
+      toggleAll.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+      toggleAll.append(label);
+    };
+    toggleAll.addEventListener('click',()=>{
+      const expand=!allOpen();
+      for(const section of sections)section.open=expand;
+      updateToggle();
+    });
+    root.appendChild(toggleAll);
     for(const [provider,title] of Object.entries(CERT_PROVIDERS)){
       const matching=certifications.filter(c=>c.who===provider);
       const extras=badges.filter(c=>c.who===provider);
       if(!matching.length&&!extras.length)continue;
       const section=document.createElement('details');
       section.className='cert-provider';
+      section.id='cert-provider-'+provider;
+      sections.push(section);
       section.open=expandedIssuers.has(provider);
       section.addEventListener('toggle',()=>{
         if(!section.isConnected)return;
         if(section.open)expandedIssuers.add(provider);
         else expandedIssuers.delete(provider);
+        updateToggle();
       });
       const heading=document.createElement('summary');
       heading.className='cert-section-title';
       heading.innerHTML='<span class="cert-issuer-logo" aria-hidden="true">'+(CERT_LOGOS[provider]||'')+'</span>';
       const total=document.createElement('span');
       total.className='cert-total';
-      total.textContent=matching.length+(extras.length?' + '+extras.length+' badges':'');
+      total.textContent=matching.length;
+      if(extras.length){
+        const note=document.createElement('small');
+        note.textContent=' + '+extras.length+' badges';
+        total.append(note);
+      }
       heading.append(title,total);
       section.append(heading,createList(matching));
       appendMicrocredentials(section,extras,'h4');
       root.appendChild(section);
     }
+    toggleAll.setAttribute('aria-controls',sections.map(s=>s.id).join(' '));
+    updateToggle();
   }else if(certView==='filter'){
     const filters=document.createElement('div');
     filters.className='cert-filters';
