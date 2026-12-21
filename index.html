@@ -288,40 +288,81 @@ section{padding:54px 0;border-bottom:1px solid var(--rule)}
 .project-link:hover{color:var(--ink);border-bottom-color:var(--ink)}
 
 /* ── certifications ── */
-#certs .ssub:empty{display:none}
-.certcols{display:block}
-.cert-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
-.crow{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:18px;padding:18px 0;min-width:0}
-.cert-badge{display:grid;place-items:center;width:112px;height:112px;text-decoration:none}
+#certs .ssub{color:var(--ink2);margin:0;max-width:none}
+.cert-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:25px}
+.cert-head .shead{margin-bottom:2px}
+.cert-views{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--rule2);border-radius:11px;background:var(--paper2)}
+.cert-views button,.cert-filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;line-height:1.25;color:var(--ink2);min-height:40px;padding:8px 13px;border-radius:7px;transition:background .16s,color .16s}
+.cert-views svg{width:17px;height:17px;flex-shrink:0}
+.cert-views button:hover,.cert-filters button:hover{background:var(--card);color:var(--green)}
+.cert-views [aria-pressed=true],.cert-filters [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#certs :focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.cert-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.cert-filters button{border:1px solid var(--rule2);border-radius:24px;padding:7px 12px}
+.cert-filters small,.cert-total{font:12px var(--mono);font-variant-numeric:tabular-nums}
+.cert-filters small{opacity:.9}
+.cert-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+.crow{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:15px;min-width:0;padding:16px 0;border-bottom:1px solid var(--rule)}
+.cert-badge{display:grid;place-items:center;width:82px;height:82px;text-decoration:none}
 .cert-badge img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .18s}
 .cert-badge:hover img{transform:scale(1.05)}
-.cert-badge svg{width:76px;height:76px}
 .crow .cn{min-width:0}
 .crow .nm{display:block;font-size:16px;font-weight:600;line-height:1.35}
-.crow .lv{display:block;font-size:14px;color:var(--ink2);margin-top:3px}
-.cert-issuer{display:flex;align-items:center;gap:7px;margin:10px 0 7px;font-size:12px;line-height:1.4;color:var(--ink2)}
-.cert-issuer-logo{width:23px;height:23px;flex:none;display:grid;place-items:center}
+.crow .lv{display:block;font-size:14px;line-height:1.35;color:var(--ink2);margin-top:3px}
+.cert-issuer{display:inline-flex;align-items:center;vertical-align:middle;gap:7px;margin:6px 10px 0 0;font-size:12px;line-height:1.4;color:var(--ink2)}
+.cert-issuer-logo{width:21px;height:20px;flex:none;display:grid;place-items:center}
+.cert-issuer-logo svg{width:100%;height:100%;display:block;object-fit:contain}
 .cert-issuer-logo:empty{display:none}
-.cert-more summary{cursor:pointer;font-weight:600;padding:16px 0;color:inherit}
-.cert-issuer-logo svg{width:100%;height:100%;display:block}
-.crow a.vf{display:inline-block;font-size:13px;font-weight:600;color:var(--green);text-underline-offset:3px;padding:3px 0}
+.cert-issuer-logo:has(.anthropic-mark){width:25px}
+.crow a.vf{display:inline-block;font-size:13px;font-weight:600;color:var(--green);text-underline-offset:3px;padding:3px 0;margin-top:6px;vertical-align:middle}
 .crow a.vf:hover{text-decoration-thickness:2px}
-.cert-micro{margin-top:36px;padding:26px 0 0;border-top:1px solid var(--rule)}
-.cert-micro h3{font-family:var(--disp);font-size:25px;font-weight:500;line-height:1.2;margin-bottom:16px}
+.cert-micro,.cert-section+.cert-section{margin-top:30px}
+.cert-section-title,.cert-micro h3,.cert-micro h4{font-family:var(--disp);font-size:clamp(20px,3vw,25px);font-weight:500;line-height:1.25;margin-bottom:6px}
 .cert-profile{margin-top:24px;font-size:14px}
 .cert-profile a{color:var(--green);text-underline-offset:3px}
+.cert-section:first-child{background:var(--green-bg);border-top:3px solid var(--green);padding:18px clamp(14px,3vw,26px) 8px}
+.cert-section:first-child h3{color:var(--green)}
+.cert-section:first-child .crow{border:0}
+.cert-section:first-child .lv{color:var(--green);font-weight:600}
+.cert-section:first-child .cert-list{column-gap:20px}
+.cert-provider{border-bottom:1px solid var(--rule2)}
+.cert-provider summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:15px 10px;list-style:none;margin:0}
+.cert-provider summary::-webkit-details-marker{display:none}
+.cert-provider summary .cert-issuer-logo{display:grid;width:35px;height:30px}
+.cert-provider summary::after{content:'+';font:22px var(--mono);color:var(--green)}
+.cert-provider[open] summary::after{content:'−'}
+.cert-provider summary:hover,.cert-provider[open] summary{color:var(--green);background:var(--green-bg)}
+.cert-total{margin-left:auto;color:var(--ink2)}
+.cert-provider .cert-issuer{display:none}
+.cert-provider .crow{border:0}
+.cert-provider .cert-micro{margin-top:12px;border-top:1px solid var(--rule);padding-top:16px}
+.cert-provider .cert-micro h4{font-size:19px}
+.cert-provider summary .cert-issuer-logo:empty::after{content:'N';font:700 23px var(--sans);color:var(--ink)}
+@media(min-width:850px){
+  .cert-section:first-child .crow{grid-template-columns:110px 1fr}
+  .cert-section:first-child .cert-badge{width:110px;height:110px}
+  .cert-section:first-child .nm{font-size:19px}
+}
+@media(max-width:750px){
+  .cert-views{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cert-views button{padding:7px 3px}
+}
 @media(max-width:680px){
- .cert-list{grid-template-columns:1fr;gap:4px}
- .crow{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px 0}
- .cert-badge{width:104px;height:104px}
- .cert-micro{margin-top:24px;padding-top:22px}
+  .cert-list{grid-template-columns:1fr}
+  .cert-micro,.cert-section+.cert-section{margin-top:22px}
 }
-@media(max-width:380px){
-.crow{grid-template-columns:88px minmax(0,1fr);gap:12px}
-.cert-badge{width:88px;height:88px}
- .crow .nm{font-size:15px}
+@media(max-width:490px){
+  .cert-head{margin-bottom:18px}
+  .cert-views button{flex-direction:column;gap:5px;font-size:clamp(11px,3.15vw,13px)}
+  .cert-filters{gap:5px}
+  .cert-filters button{font-size:12px;padding:6px 9px;gap:6px}
+  .crow{grid-template-columns:68px minmax(0,1fr);gap:12px}
+  .cert-badge{width:68px;height:68px}
+  .crow .nm{font-size:15px}
+  .cert-provider summary{gap:10px}
+  .cert-section:first-child .crow{padding:12px 0}
 }
-@media(prefers-reduced-motion:reduce){.cert-badge img{transition:none}.cert-badge:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.cert-badge img,.cert-views button,.cert-filters button{transition:none}.cert-badge:hover img{transform:none}}
 
 /* ── formation ── */
 .edrow{display:grid;grid-template-columns:200px 1fr auto;gap:20px;padding:15px 0;border-bottom:1px solid var(--rule)}
@@ -641,10 +682,10 @@ footer{border-top:1px solid var(--rule);padding:22px 0 34px;display:flex;justify
   <div class="site-navigation" id="site-navigation">
     <ul class="nav-links">
       <li><a href="#parcours" data-t="nav_exp"></a></li>
+      <li><a href="#certs" data-t="nav_certs"></a></li>
       <li><a href="#skills" data-t="nav_skills"></a></li>
       <li><a href="#projects" data-t="nav_projects"></a></li>
       <li><a href="#contributions" data-t="nav_contributions"></a></li>
-      <li><a href="#certs" data-t="nav_certs"></a></li>
       <li><a href="#edu" data-t="nav_edu"></a></li>
       <li><a href="#contact" data-t="nav_contact"></a></li>
     </ul>
@@ -710,30 +751,37 @@ footer{border-top:1px solid var(--rule);padding:22px 0 34px;display:flex;justify
   <div class="view" id="view-chrono" role="tabpanel" aria-labelledby="tab-chrono" aria-hidden="true"><div class="chrono-controls"><button id="chrono-motion" class="arch-motion" type="button" aria-pressed="false" onclick="toggleArchMotion()"></button></div><div id="tl-root"></div></div>
 </section>
 
+<section id="certs">
+  <div class="cert-head">
+    <div>
+      <div class="shead"><span class="mnum">02</span><h2 data-t="s2"></h2></div>
+      <p class="ssub" id="cert-summary"></p>
+    </div>
+    <div class="cert-views" id="cert-views" role="group"></div>
+  </div>
+  <div class="certcols" id="certs-root"></div>
+</section>
+
 <section id="skills">
-  <div class="shead"><span class="mnum">02</span><h2 data-t="s_sk"></h2></div>
+  <div class="shead"><span class="mnum">03</span><h2 data-t="s_sk"></h2></div>
   <p class="ssub" data-t="s_sk_sub"></p>
   <div id="skills-root"></div>
 </section>
 
 <section id="projects">
-  <div class="shead"><span class="mnum">03</span><h2 data-t="s_proj"></h2></div>
+  <div class="shead"><span class="mnum">04</span><h2 data-t="s_proj"></h2></div>
   <p class="ssub" data-t="s_proj_sub"></p>
   <div class="project-grid" id="projects-root"></div>
 </section>
 
 <section id="contributions" aria-labelledby="contributions-heading">
-  <div class="shead"><span class="mnum">04</span><h2 id="contributions-heading" data-t="s_contrib"></h2></div>
+  <div class="shead"><span class="mnum">05</span><h2 id="contributions-heading" data-t="s_contrib"></h2></div>
   <p class="ssub" data-t="s_contrib_sub"></p>
   <ol class="contributions-list" id="contributions-root" aria-busy="true"></ol>
   <a class="contributions-all" id="contributions-all" href="https://kloud.blog/fr/authors/maxence/" target="_blank" rel="noopener noreferrer" data-t="contrib_all"></a>
 </section>
 
-<section id="certs">
-  <div class="shead"><span class="mnum">05</span><h2 data-t="s2"></h2></div>
-  <p class="ssub" data-t="s2_sub"></p>
-  <div class="certcols" id="certs-root"></div>
-</section>
+
 
 <section id="edu">
   <div class="shead"><span class="mnum">06</span><h2 data-t="s3"></h2></div>
@@ -799,7 +847,7 @@ const CONFIG = {
       arch_zone:"zone",
       s_sk:"Compétences", s_sk_sub:"Technologies pratiquées en production.",
       s_proj:"Projets personnels", s_proj_sub:"Journal technique et applications développés hors contexte client.",
-      s2:"Certifications", s2_sub:"Architecture cloud, Infrastructure as Code et IA agentique.", cert_micro:"Badges et microcredentials AWS", cert_profile:"Voir tous mes badges sur Credly",
+      s2:"Certifications", s2_sub:"Architecture cloud, Infrastructure as Code et IA agentique.", cert_micro:"Badges et microcredentials AWS", cert_profile:"Voir tous mes badges sur Credly", cert_other:"Autres certifications",
       s3:"Formation",
       c_h:'Parlons <em>cloud</em>.', c_p:"Ouvert aux échanges sur des sujets cloud, DevOps et FinOps.",
       foot:"© 2026 Maxence Cerfontaine", foot2:"Audience sans cookies via Cloudflare",
@@ -827,7 +875,7 @@ const CONFIG = {
       arch_zone:"zone",
       s_sk:"Skills", s_sk_sub:"Technologies used in production.",
       s_proj:"Personal projects", s_proj_sub:"A technical journal and applications built outside client work.",
-      s2:"Certifications", s2_sub:"Cloud architecture, Infrastructure as Code and agentic AI.", cert_micro:"AWS badges and microcredentials", cert_profile:"View all my badges on Credly",
+      s2:"Certifications", s2_sub:"Cloud architecture, Infrastructure as Code and agentic AI.", cert_micro:"AWS badges and microcredentials", cert_profile:"View all my badges on Credly", cert_other:"Other certifications",
       s3:"Education",
       c_h:"Let's talk <em>cloud</em>.", c_p:"Open to conversations about cloud, DevOps and FinOps.",
       foot:"© 2026 Maxence Cerfontaine", foot2:"Cookie-free analytics via Cloudflare",
@@ -1137,7 +1185,8 @@ const CONFIG = {
           "who": "aws",
           "url": "https://www.credly.com/badges/52af07a4-d667-483f-baf8-4bfc88afe91c/public_url",
           "badge": "https://images.credly.com/images/2d84e428-9078-49b6-a804-13c15383d0de/image.png",
-          "featured": true
+          "featured": true,
+          "id": "aws-sa-professional"
       },
       {
           "name": "AWS Certified CloudOps Engineer",
@@ -1145,7 +1194,8 @@ const CONFIG = {
           "who": "aws",
           "url": "https://www.credly.com/badges/ad82aeae-297f-4a28-aefe-1b2242cc07e0/public_url",
           "badge": "https://images.credly.com/images/88a6405e-0f26-442a-95ed-f9b9db4c857e/blob",
-          "featured": false
+          "featured": false,
+          "id": "aws-cloudops"
       },
       {
           "name": "HashiCorp Certified: Terraform Associate",
@@ -1153,7 +1203,8 @@ const CONFIG = {
           "who": "hc",
           "url": "https://www.credly.com/badges/2173fba6-372a-45a7-9755-680f1fc442bc/public_url",
           "badge": "https://images.credly.com/images/6727cc49-654e-4d0d-8f17-0baa5e1be7f1/blob",
-          "featured": true
+          "featured": true,
+          "id": "terraform"
       },
       {
           "name": "Associate Cloud Engineer",
@@ -1161,7 +1212,8 @@ const CONFIG = {
           "who": "gcp",
           "url": "https://www.credly.com/badges/9a7f3f5e-a563-4a4a-8b75-b99ed8fe49fe/public_url",
           "badge": "https://images.credly.com/images/08096465-cbfc-4c3e-93e5-93c5aa61f23e/image.png",
-          "featured": false
+          "featured": false,
+          "id": "gcp-ace"
       },
       {
           "name": "Microsoft Certified: Azure Administrator",
@@ -1169,21 +1221,24 @@ const CONFIG = {
           "who": "ms",
           "url": "https://learn.microsoft.com/api/credentials/share/fr-fr/MaxenceCerfontaine/FC6CB99A727C9187?sharingId=2BC6B7FEA1075E9A",
           "badge": "https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-associate-badge.svg",
-          "featured": false
+          "featured": false,
+          "id": "az-104"
       },
       {
           "name": "Claude Certified Architect",
           "lvl": "Professional",
           "who": "anthropic",
           "url": "https://www.credly.com/badges/3ee3ab7a-5bfc-4bdb-8060-1f8d32c1bab4",
-          "badge": "https://images.credly.com/images/7583afbc-4aab-4c7d-8af4-d9af72786ab3/blob"
+          "badge": "https://images.credly.com/images/7583afbc-4aab-4c7d-8af4-d9af72786ab3/blob",
+          "id": "claude-architect"
       },
       {
           "name": "Nebius AI CloudOps Engineer",
           "lvl": "Certification",
           "who": "nebius",
           "url": "https://www.credly.com/badges/ab43d04f-9c0d-4c98-95ea-52b91ea8516e",
-          "badge": "https://images.credly.com/images/f9a1f0d8-0126-4093-b980-942fe901a86c/blob"
+          "badge": "https://images.credly.com/images/f9a1f0d8-0126-4093-b980-942fe901a86c/blob",
+          "id": "nebius-ops"
       },
       {
           "name": "AWS Certified Solutions Architect",
@@ -1191,14 +1246,16 @@ const CONFIG = {
           "who": "aws",
           "url": "https://www.credly.com/badges/707c418f-d83f-4135-9ef7-267904f93b2f/public_url",
           "badge": "https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png",
-          "featured": false
+          "featured": false,
+          "id": "aws-sa-associate"
       },
       {
           "name": "Claude Certified Developer",
           "lvl": "Foundations",
           "who": "anthropic",
           "url": "https://www.credly.com/badges/948bf94c-b496-45a3-9855-3e78071b31a8",
-          "badge": "https://images.credly.com/images/f101c6ac-8a2d-4220-b381-70e3e6c364e3/blob"
+          "badge": "https://images.credly.com/images/f101c6ac-8a2d-4220-b381-70e3e6c364e3/blob",
+          "id": "claude-developer"
       },
       {
           "name": "AWS Certified AI Practitioner",
@@ -1206,7 +1263,8 @@ const CONFIG = {
           "who": "aws",
           "url": "https://www.credly.com/badges/9ac72cb5-3984-4e9a-abdf-49a8bc8766d8/public_url",
           "badge": "https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png",
-          "featured": false
+          "featured": false,
+          "id": "aws-ai"
       },
       {
           "name": "Nebius Agentic AI Builder",
@@ -1214,7 +1272,8 @@ const CONFIG = {
           "who": "nebius",
           "url": "https://www.credly.com/badges/0b776d9e-ae16-4072-b398-d8b56cedfc5b",
           "badge": "https://images.credly.com/images/fd3224c5-5477-4c36-a915-c3b46f3f0ecf/blob",
-          "group": "other"
+          "group": "other",
+          "id": "nebius-agent"
       },
       {
           "name": "Tavily Agentic Web Search",
@@ -1222,7 +1281,8 @@ const CONFIG = {
           "who": "nebius",
           "url": "https://www.credly.com/badges/3edf6829-4e1e-4922-9b72-799fa18242dd",
           "badge": "https://images.credly.com/images/4101b4a7-a118-4c2a-aa2e-eaa640bb849d/blob",
-          "group": "other"
+          "group": "other",
+          "id": "tavily"
       },
       {
           "name": "Claude Certified Associate",
@@ -1230,7 +1290,8 @@ const CONFIG = {
           "who": "anthropic",
           "url": "https://www.credly.com/badges/73235609-4003-436d-9c51-8a023049b80d",
           "badge": "https://images.credly.com/images/a6387cbd-5ac1-4894-833a-da2cbc28587e/blob",
-          "group": "other"
+          "group": "other",
+          "id": "claude-associate"
       },
       {
           "name": "Nebius AI Leader",
@@ -1238,7 +1299,8 @@ const CONFIG = {
           "who": "nebius",
           "url": "https://www.credly.com/badges/b4565464-1b4a-4694-9e93-f5f8ddcfda08",
           "badge": "https://images.credly.com/images/c00afe1d-bba8-4ef0-9cd9-6346c6329735/blob",
-          "group": "other"
+          "group": "other",
+          "id": "nebius-leader"
       },
       {
           "name": "AWS Certified Cloud Practitioner",
@@ -1247,7 +1309,8 @@ const CONFIG = {
           "url": "https://www.credly.com/badges/3653321e-3bb1-4ccd-9858-09c907f2a512/public_url",
           "badge": "https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png",
           "featured": false,
-          "group": "other"
+          "group": "other",
+          "id": "aws-cloud"
       },
       {
           "name": "Microsoft Certified: Azure Fundamentals",
@@ -1256,7 +1319,8 @@ const CONFIG = {
           "url": "https://www.credly.com/badges/1527541e-13cd-4add-a519-0c23b83e7f64/public_url",
           "badge": "https://images.credly.com/images/be8fcaeb-c769-4858-b567-ffaaa73ce8cf/image.png",
           "featured": false,
-          "group": "other"
+          "group": "other",
+          "id": "az-900"
       },
       {
           "name": "Microsoft 365 Certified: Fundamentals",
@@ -1265,7 +1329,8 @@ const CONFIG = {
           "url": "https://www.credly.com/badges/3b4771d9-acc6-45a0-ab70-a7f0c841f367/public_url",
           "badge": "https://images.credly.com/images/0c6d9839-f468-4adc-987d-5cfae4a9ee67/image.png",
           "featured": false,
-          "group": "other"
+          "group": "other",
+          "id": "ms-900"
       },
       {
           "name": "AWS Partner: Forward Deployed Engineer (FDE)",
@@ -1338,7 +1403,8 @@ const LOGOS={
 };
 const t=k=>CONFIG.ui[LANG][k]||'';
 LOGOS.multi=LOGOS.oth;
-const CERT_LOGOS={aws:LOGOS.aws,gcp:LOGOS.gcp,ms:LOGOS.ms,hc:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>HashiCorp</title><path d="M10.114 4.094 4.215 7.5v13.09L.666 18.542V5.45L10.114 0v4.094zm3.772 13.37 3.549-2.049V2.05L13.885 0v10.426h-3.77v-3.89L6.562 8.585v13.357l3.551 2.054V13.599h3.772v3.865zM19.783 3.41V16.5l-5.897 3.405V24l9.448-5.45V5.458l-3.551-2.05z"/></svg>'};
+const CERT_LOGOS={aws:LOGOS.aws,gcp:LOGOS.gcp,ms:LOGOS.ms,
+  anthropic:'<svg class="anthropic-mark" aria-hidden="true" focusable="false" viewBox="0 0 538 379" xmlns="http://www.w3.org/2000/svg"><path fill="#181818" fill-rule="evenodd" d="M0 379 150 0H237L386 379H302L272 300H115L84 379ZM142 229H245L193 96Z M306 0H388L538 379H455Z"/></svg>',hc:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>HashiCorp</title><path d="M10.114 4.094 4.215 7.5v13.09L.666 18.542V5.45L10.114 0v4.094zm3.772 13.37 3.549-2.049V2.05L13.885 0v10.426h-3.77v-3.89L6.562 8.585v13.357l3.551 2.054V13.599h3.772v3.865zM19.783 3.41V16.5l-5.897 3.405V24l9.448-5.45V5.458l-3.551-2.05z"/></svg>'};
 
 /* Drapeaux en SVG inline : rendu identique partout, là où les emojis
    drapeaux s'affichent en lettres (Windows). Anglais = UK + US. */
@@ -1980,7 +2046,59 @@ function renderProjects(){
     root.appendChild(card);
   });
 }
+const CERT_PRIORITY=[
+  {title:{fr:"Architecture et certifications avancées",en:"Architecture and advanced certifications"},ids:["aws-sa-professional","claude-architect"]},
+  {title:{fr:"Cloud, exploitation et IaC",en:"Cloud, operations and IaC"},ids:["aws-cloudops","terraform","aws-sa-associate","gcp-ace","az-104","nebius-ops"]},
+  {title:{fr:"Développement et IA agentique",en:"Development and agentic AI"},ids:["claude-developer","nebius-agent","tavily"]},
+  {title:{fr:"Fondamentaux cloud et IA",en:"Cloud and AI foundations"},ids:["nebius-leader","aws-ai","claude-associate","aws-cloud","az-900","ms-900"]}
+];
+const CERT_PROVIDERS={aws:'AWS',anthropic:'Anthropic',gcp:'Google Cloud',ms:'Microsoft',hc:'HashiCorp',nebius:'Nebius'};
+const CERT_VIEWS=[
+  {id:'priority',label:{fr:'Importance',en:'Priority'},path:'M4 20v-6h4v6z M10 20V4h4v16z M16 20V9h4v11z'},
+  {id:'providers',label:{fr:'Organismes',en:'Issuers'},path:'M3 9l9-5 9 5H3z M6 12v5 M12 12v5 M18 12v5 M3 20h18'},
+  {id:'filter',label:{fr:'Filtres',en:'Filters'},path:'M3 7h3m5 0h10 M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0'}
+];
+let certView='priority',certFilter='all';
+const expandedIssuers=new Set(['aws']);
+
+function certButtons(parent,options,selected,onSelect,controls){
+  for(const item of options){
+    const button=document.createElement('button');
+    button.type='button';
+    button.setAttribute('aria-controls',controls);
+    button.setAttribute('aria-pressed',String(item.id===selected));
+    if(item.path)button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+item.path+'"/></svg>';
+    button.append(pick(item.label));
+    if(item.count!=null){
+      const count=document.createElement('small');
+      count.textContent=item.count;
+      button.append(count);
+    }
+    button.addEventListener('click',()=>{
+      if(button.getAttribute('aria-pressed')==='true')return;
+      for(const sibling of parent.children)sibling.setAttribute('aria-pressed',String(sibling===button));
+      onSelect(item.id);
+    });
+    parent.appendChild(button);
+  }
+}
 function renderCerts(){
+  const controls=$('#cert-views');
+  controls.replaceChildren();
+  controls.setAttribute('aria-label',pick({fr:'Affichage des certifications',en:'Certification view'}));
+  certButtons(controls,CERT_VIEWS,certView,id=>{
+    certView=id;
+    renderCertResults();
+  },'certs-root');
+  const count=CONFIG.certs.filter(c=>c.group!=='micro').length;
+  const badges=CONFIG.certs.length-count;
+  $('#cert-summary').textContent=pick({
+    fr:count+' certifications et '+badges+' badges AWS',
+    en:count+' certifications and '+badges+' AWS badges'
+  });
+  renderCertResults();
+}
+function renderCertResults(){
   const root=$('#certs-root');root.innerHTML='';
   const createList=certs=>{
     const list=document.createElement('ul');list.className='cert-list';
@@ -1999,15 +2117,75 @@ function renderCerts(){
     });
     return list;
   };
-  root.appendChild(createList(CONFIG.certs.filter(c=>!c.group)));
-  const other=CONFIG.certs.filter(c=>c.group==='other');
-  const more=document.createElement('details');more.className='cert-more';
-  const summary=document.createElement('summary');
-  summary.textContent=pick({fr:'Autres certifications',en:'Other certifications'})+' ('+other.length+')';
-  more.append(summary,createList(other));root.appendChild(more);
-  const micro=document.createElement('div');micro.className='cert-micro';
-  const heading=document.createElement('h3');heading.textContent=t('cert_micro');micro.appendChild(heading);
-  micro.appendChild(createList(CONFIG.certs.filter(c=>c.group==='micro')));root.appendChild(micro);
+  const appendMicrocredentials=(parent,certs,level='h3')=>{
+    if(!certs.length)return;
+    const micro=document.createElement('div');micro.className='cert-micro';
+    const heading=document.createElement(level);heading.textContent=t('cert_micro');
+    micro.append(heading,createList(certs));
+    parent.appendChild(micro);
+  };
+  const appendSection=(title,certs)=>{
+    if(!certs.length)return;
+    const section=document.createElement('div');section.className='cert-section';
+    const heading=document.createElement('h3');heading.className='cert-section-title';
+    heading.append(title);
+    section.append(heading,createList(certs));
+    root.appendChild(section);
+  };
+  const certifications=CONFIG.certs.filter(c=>c.group!=='micro');
+  const badges=CONFIG.certs.filter(c=>c.group==='micro');
+  if(certView==='providers'){
+    for(const [provider,title] of Object.entries(CERT_PROVIDERS)){
+      const matching=certifications.filter(c=>c.who===provider);
+      const extras=badges.filter(c=>c.who===provider);
+      if(!matching.length&&!extras.length)continue;
+      const section=document.createElement('details');
+      section.className='cert-provider';
+      section.open=expandedIssuers.has(provider);
+      section.addEventListener('toggle',()=>{
+        if(!section.isConnected)return;
+        if(section.open)expandedIssuers.add(provider);
+        else expandedIssuers.delete(provider);
+      });
+      const heading=document.createElement('summary');
+      heading.className='cert-section-title';
+      heading.innerHTML='<span class="cert-issuer-logo" aria-hidden="true">'+(CERT_LOGOS[provider]||'')+'</span>';
+      const total=document.createElement('span');
+      total.className='cert-total';
+      total.textContent=matching.length+(extras.length?' + '+extras.length+' badges':'');
+      heading.append(title,total);
+      section.append(heading,createList(matching));
+      appendMicrocredentials(section,extras,'h4');
+      root.appendChild(section);
+    }
+  }else if(certView==='filter'){
+    const filters=document.createElement('div');
+    filters.className='cert-filters';
+    filters.setAttribute('role','group');
+    filters.setAttribute('aria-label',pick({fr:'Filtrer par organisme',en:'Filter by issuer'}));
+    const results=document.createElement('div');
+    results.id='cert-filter-results';
+    results.setAttribute('aria-live','polite');
+    const matches=(id,c)=>id==='all'||id===c.who;
+    const show=id=>{
+      certFilter=id;
+      results.replaceChildren(createList(certifications.filter(c=>matches(id,c))));
+      appendMicrocredentials(results,badges.filter(c=>matches(id,c)));
+    };
+    const options=Object.entries({all:pick({fr:'Tous',en:'All'}),...CERT_PROVIDERS})
+      .map(([id,label])=>({id,label,count:CONFIG.certs.filter(c=>matches(id,c)).length}));
+    certButtons(filters,options,certFilter,show,results.id);
+    root.append(filters,results);
+    show(certFilter);
+  }else{
+    const byId=new Map(certifications.map(c=>[c.id,c]));
+    for(const {title,ids} of CERT_PRIORITY){
+      appendSection(pick(title),ids.map(id=>byId.get(id)).filter(Boolean));
+    }
+    const ranked=new Set(CERT_PRIORITY.flatMap(({ids})=>ids));
+    appendSection(t('cert_other'),certifications.filter(c=>!ranked.has(c.id)));
+    appendMicrocredentials(root,badges);
+  }
   const profile=document.createElement('p');profile.className='cert-profile';
   profile.innerHTML=`<a href="https://www.credly.com/users/maxence-cerfontaine/badges" target="_blank" rel="noopener noreferrer">${t('cert_profile')}</a>`;
   root.appendChild(profile);
